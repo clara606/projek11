@@ -1,0 +1,107 @@
+/* =============================== */
+/*   THEME — Soft Pink Aesthetic   */
+/* =============================== */
+
+:root {
+    --pink-light: #ffdde6;
+    --pink-soft: #ffc4d6;
+    --pink-strong: #ff9bb3;
+    --pink-glass: rgba(255, 210, 225, 0.45);
+    --text-dark: #5a4a4a;
+    --white: #ffffff;
+}
+
+/* Background gradient aesthetic */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, var(--pink-soft), var(--pink-light));
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+}
+
+/* Container (center card) */
+.container {
+    width: 90%;
+    max-width: 700px;
+    text-align: center;
+}
+
+/* Title */
+.title {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--pink-strong);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 1.05rem;
+    color: #6b5a5a;
+    margin-bottom: 25px;
+}
+
+/* Glassmorphism card */
+.result-card {
+    background: var(--pink-glass);
+    backdrop-filter: blur(15px);
+    border-radius: 18px;
+    padding: 25px;
+    padding-top: 5px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.6s ease;
+}
+
+/* Data items */
+.item {
+    text-align: left;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 160, 180, 0.35);
+}
+
+.item span {
+    font-weight: 600;
+    color: var(--pink-strong);
+    font-size: 1.05rem;
+}
+
+.item p {
+    margin-top: 3px;
+    color: var(--text-dark);
+    font-size: 1rem;
+}
+
+/* Remove last border */
+.item:last-child {
+    border-bottom: none;
+}
+
+/* Button */
+.btn-back {
+    margin-top: 25px;
+    background: linear-gradient(135deg, var(--pink-strong), var(--pink-soft));
+    border: none;
+    padding: 14px 28px;
+    color: var(--white);
+    font-size: 1.1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.25s, opacity 0.25s;
+    box-shadow: 0 4px 15px rgba(255, 150, 170, 0.4);
+}
+
+.btn-back:hover {
+    transform: translateY(-3px);
+    opacity: 0.92;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,196 @@
+/* ==================================== */
+/* 1. VARIABEL WARNA (REVISED SOFT PINK)*/
+/* ==================================== */
+:root {
+    --color-primary: #FFC0CB;    /* Pink - Main Accent */
+    --color-secondary: #E9967A;  /* Light Salmon - Secondary/Gradient Start */
+    --color-tertiary: #FFDAB9;   /* Peach Puff - Gradient End */
+    --color-background: #FAF0E6; /* Linen - Very Light/Warm Background */
+    --color-card-bg: #FFFFFF;    /* Pure White Card Background */
+    --color-text: #4A4A4A;       /* Dark Gray for readability */
+    --color-border: #F0A3A3;     /* Muted Pink Border */
+    --color-focus-shadow: rgba(255, 192, 203, 0.5); 
+}
+
+/* ==================================== */
+/* 2. GLOBAL RESET DAN BODY             */
+/* ==================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    padding: 20px;
+    display: flex; 
+    justify-content: center;
+    align-items: flex-start; 
+    min-height: 100vh;
+}
+
+/* ==================================== */
+/* 3. CONTAINER (Card Effect)           */
+/* ==================================== */
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: 40px auto;
+    background: var(--color-card-bg);
+    padding: 35px 45px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15); 
+    border-top: 6px solid var(--color-primary); 
+    transition: all 0.3s ease;
+}
+
+h2 {
+    text-align: center;
+    color: var(--color-primary);
+    margin-bottom: 30px;
+    font-size: 2em;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* ==================================== */
+/* 4. INPUT DAN LABEL (Modern Outline)  */
+/* ==================================== */
+label {
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--color-text);
+    transition: color 0.3s;
+}
+
+input[type="text"], 
+input[type="email"], 
+input[type="date"], 
+input[type="number"], /* Tambahan untuk field Umur */
+textarea, 
+select {
+    width: 100%;
+    padding: 14px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px; 
+    background-color: var(--color-card-bg);
+    color: var(--color-text);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-size: 1em;
+}
+
+input:focus, 
+textarea:focus, 
+select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 8px var(--color-focus-shadow); 
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* ==================================== */
+/* 5. INPUT RADIO DAN CHECKBOX (Vertical)*/
+/* ==================================== */
+.main-label { 
+    display: block;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.form-group-vertical > div {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.form-group-vertical label {
+    display: inline;
+    font-weight: normal; 
+    margin-left: 10px;
+    cursor: pointer;
+    margin-top: 0; 
+}
+
+.form-group-vertical input[type="radio"],
+.form-group-vertical input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    vertical-align: middle;
+    accent-color: var(--color-primary); 
+}
+
+/* ==================================== */
+/* 6. TOMBOL SUBMIT (Gradient & Hover)  */
+/* ==================================== */
+.submit-btn {
+    /* Gradient Pink ke Peach */
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+    color: white;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 35px;
+    width: 100%; 
+    font-size: 1.15em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(255, 192, 203, 0.4); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s;
+}
+
+.submit-btn:hover {
+    /* Sedikit terangkat dan opacity saat hover */
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 20px rgba(255, 192, 203, 0.6);
+    opacity: 0.95;
+}
+
+/* ==================================== */
+/* 7. HASIL (proses_post_sanitasi.php)  */
+/* ==================================== */
+.container p {
+    padding: 8px 0;
+    border-bottom: 1px dotted var(--color-border); 
+    font-size: 1.05em;
+}
+
+.container p:last-child {
+    border-bottom: none;
+}
+
+.container b {
+    color: var(--color-primary);
+    display: inline-block;
+    width: 160px; 
+    font-weight: 600;
+}
+
+/* ==================================== */
+/* 8. RESPONSIVITAS                     */
+/* ==================================== */
+@media (max-width: 768px) {
+    .container {
+        margin: 20px 10px;
+        padding: 25px;
+    }
+    
+    .container b {
+        width: 100%; 
+        display: block; 
+        margin-bottom: 5px;
+    }
+    .container p {
+        padding-left: 0;
+    }
+}
